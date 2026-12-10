@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mil.weapon_selector": {
+      "initial_state": "rifle",
+      "states": {
+        "rifle": {
+          "animations": ["hold_rifle"],
+          "transitions": [
+            { "smg": "query.variant == 1" },
+            { "rocket": "query.variant == 2" }
+          ]
+        },
+        "smg": {
+          "animations": ["hold_smg"],
+          "transitions": [
+            { "rifle": "query.variant == 0" },
+            { "rocket": "query.variant == 2" }
+          ]
+        },
+        "rocket": {
+          "animations": ["hold_rocket"],
+          "transitions": [
+            { "rifle": "query.variant == 0" },
+            { "smg": "query.variant == 1" }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mil:military_soldier",
+      "materials": { "default": "entity_alphatest" },
+      "textures": {
+        "default": "textures/entity/military_soldier"
+      },
+      "geometry": { "default": "geometry.mil.soldier" },
+      "animations": {
+        "walk": "animation.mil.walk",
+        "hold_rifle": "animation.mil.hold_rifle",
+        "hold_smg": "animation.mil.hold_smg",
+        "hold_rocket": "animation.mil.hold_rocket",
+        "weapon_selector": "controller.animation.mil.weapon_selector"
+      },
+      "scripts": {
+        "animate": ["weapon_selector", "walk", { "hold_rifle": "query.variant == 0" }, { "hold_smg": "query.variant == 1" }, { "hold_rocket": "query.variant == 2" }]
+      },
+      "render_controllers": ["controller.render.mil.soldier"],
+      "spawn_egg": {
+        "base_color": "#4a5d23",
+        "overlay_color": "#2b2b2b"
+      }
+    }
+  }
+}

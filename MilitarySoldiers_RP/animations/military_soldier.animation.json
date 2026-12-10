@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.mil.walk": {
+      "loop": true,
+      "anim_time_update": "query.modified_distance_moved",
+      "bones": {
+        "left_leg": { "rotation": ["math.cos(query.anim_time * 38.17) * 40", 0, 0] },
+        "right_leg": { "rotation": ["math.cos(query.anim_time * 38.17 + 180) * 40", 0, 0] },
+        "left_arm": { "rotation": ["math.cos(query.anim_time * 38.17 + 180) * 10", 0, 0] },
+        "body": { "rotation": ["math.cos(query.anim_time * 38.17) * 2", 0, 0] }
+      }
+    },
+    "animation.mil.hold_rifle": {
+      "loop": true,
+      "bones": {
+        "right_arm": { "rotation": [-75, 0, 0] },
+        "left_arm": { "rotation": [-60, 0, 12] },
+        "weapon_rifle": { "rotation": [0, 0, 0] }
+      }
+    },
+    "animation.mil.hold_smg": {
+      "loop": true,
+      "bones": {
+        "right_arm": { "rotation": [-70, 0, 0] },
+        "left_arm": { "rotation": [-55, 0, 18] },
+        "weapon_smg": { "rotation": [0, 0, 0] }
+      }
+    },
+    "animation.mil.hold_rocket": {
+      "loop": true,
+      "bones": {
+        "right_arm": { "rotation": [-85, 0, 0] },
+        "weapon_rocket_launcher": { "rotation": [0, 0, 0] }
+      }
+    }
+  }
+}

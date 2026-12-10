@@ -1,0 +1,48 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.mil.soldier",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 1.5, 0]
+      },
+      "bones": [
+        { "name": "body", "pivot": [0, 24, 0], "cubes": [
+          { "origin": [-4, 12, -2], "size": [8, 12, 4], "uv": [16, 16] },
+          { "origin": [-4, 12, -2.5], "size": [8, 12, 0.5], "uv": [16, 32], "inflate": 0.4 }
+        ]},
+        { "name": "head", "parent": "body", "pivot": [0, 24, 0], "cubes": [
+          { "origin": [-4, 24, -4], "size": [8, 8, 8], "uv": [0, 0] },
+          { "origin": [-4.5, 23, -4.5], "size": [9, 2, 9], "uv": [32, 0], "inflate": 0.3 }
+        ]},
+        { "name": "left_arm", "parent": "body", "pivot": [5, 22, 0], "cubes": [
+          { "origin": [4, 12, -2], "size": [4, 12, 4], "uv": [40, 16] }
+        ]},
+        { "name": "right_arm", "parent": "body", "pivot": [-5, 22, 0], "cubes": [
+          { "origin": [-8, 12, -2], "size": [4, 12, 4], "uv": [40, 32] }
+        ]},
+        { "name": "left_leg", "pivot": [2, 12, 0], "cubes": [
+          { "origin": [0, 0, -2], "size": [4, 12, 4], "uv": [0, 16] }
+        ]},
+        { "name": "right_leg", "pivot": [-2, 12, 0], "cubes": [
+          { "origin": [-4, 0, -2], "size": [4, 12, 4], "uv": [0, 32] }
+        ]},
+        { "name": "weapon_rifle", "parent": "right_arm", "pivot": [-6, 16, -2], "cubes": [
+          { "origin": [-8, 15, -10], "size": [2, 2, 14], "uv": [44, 0] },
+          { "origin": [-7, 13, -6], "size": [2, 2, 4], "uv": [44, 8] }
+        ]},
+        { "name": "weapon_smg", "parent": "right_arm", "pivot": [-6, 16, -2], "cubes": [
+          { "origin": [-8, 15, -8], "size": [2, 2, 8], "uv": [44, 16] },
+          { "origin": [-8, 13, -5], "size": [2, 4, 2], "uv": [44, 24] }
+        ]},
+        { "name": "weapon_rocket_launcher", "parent": "right_arm", "pivot": [-6, 17, -2], "cubes": [
+          { "origin": [-7.5, 15.5, -12], "size": [3, 3, 16], "uv": [44, 32] }
+        ]}
+      ]
+    }
+  ]
+}

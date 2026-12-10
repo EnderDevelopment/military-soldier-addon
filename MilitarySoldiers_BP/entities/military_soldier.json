@@ -1,0 +1,136 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mil:military_soldier",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "mil:rifle": {
+        "minecraft:variant": { "value": 0 }
+      },
+      "mil:smg": {
+        "minecraft:variant": { "value": 1 }
+      },
+      "mil:rocket_launcher": {
+        "minecraft:variant": { "value": 2 }
+      },
+      "mil:follow": {
+        "minecraft:behavior.follow_owner": {
+          "priority": 3,
+          "speed_multiplier": 1.2,
+          "start_distance": 6,
+          "stop_distance": 3
+        },
+        "minecraft:tameable": {
+          "probability": 1.0,
+          "tame_items": ["minecraft:iron_ingot"],
+          "tame_event": {
+            "event": "mil:recruited",
+            "target": "self"
+          }
+        },
+        "minecraft:is_tamed": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["military_soldier", "mob"]
+      },
+      "minecraft:health": {
+        "value": 30,
+        "max": 30
+      },
+      "minecraft:movement": { "value": 0.3 },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.9
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:attack": { "damage": 4 },
+      "minecraft:shooter": {
+        "power": 2.2,
+        "sound": "bow"
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/military_soldier.json"
+      },
+      "minecraft:behavior.ranged_attack": {
+        "priority": 2,
+        "speed_multiplier": 1.0,
+        "attack_interval_min": 1.0,
+        "attack_interval_max": 2.5,
+        "attack_radius": 20
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 24,
+        "entity_types": [
+          {
+            "filters": {
+              "any_of": [
+                { "test": "is_family", "subject": "other", "value": "monster" },
+                { "test": "is_family", "subject": "other", "value": "mil:target" }
+              ]
+            },
+            "max_dist": 24
+          }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 5,
+        "speed_multiplier": 0.8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 8
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 7
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "queue": {
+          "event": "mil:pick_weapon",
+          "target": "self"
+        }
+      },
+      "mil:pick_weapon": {
+        "randomize": [
+          { "weight": 4, "add": { "component_groups": ["mil:rifle"] } },
+          { "weight": 3, "add": { "component_groups": ["mil:smg"] } },
+          { "weight": 1, "add": { "component_groups": ["mil:rocket_launcher"] } }
+        ]
+      },
+      "mil:recruited": {
+        "add": { "component_groups": ["mil:follow"] }
+      },
+      "mil:start_follow": {
+        "add": { "component_groups": ["mil:follow"] }
+      },
+      "mil:stop_follow": {
+        "remove": { "component_groups": ["mil:follow"] }
+      }
+    }
+  }
+}
